@@ -1,0 +1,31 @@
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Playwright 登录态与浏览器缓存（含账号 cookie，绝不能提交）
+.user-data/
+playwright-report/
+test-results/
+
+# 运行产物
+dist/
+*.zip
+output/
+.tmp/
+.tmptest/
+
+# 本地草稿
+*.local.md

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<!--
+  头条爆款文案 · 图文预览页模板
+  用法：复制本文件，替换下列占位符后另存为 <主题>文案预览.html
+    __TITLE__    主标题（纯文本，hero 大标题）
+    __KICKER__   顶部小标签（如 "✦ 2026 第16届中国航展 · 创刊30周年"）
+    __SUBTITLE__ 副标题一行（纯文本）
+    __FACTBAR__  事实澄清条（可选；不需要就整块删掉 .factbar）
+    __TITLES__   标题备选区内容（.titles 内的 .row 块，含 3 个 <div class="row">）
+    __BODY__     正文区（.copy 内的 <p>/<h3> 等 HTML，可用 class="hl" 高亮、class="quote" 引语、class="em" 强调）
+    __STATS__    数据卡（.stats 内 4 个 .stat 块；不需要可删）
+    __INFO__     实用信息（.info 内的 .grid 项；纯新闻可删）
+    __TAGS__     话题标签（若干 <span class="tag">#xxx</span>）
+    __SOURCE__   素材来源说明（HTML）
+    IMG 占位符    封面图占位符（body 中 img 标签的 src），会被 scripts/embed_image.py 替换成 base64 data URI
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>__TITLE__ · 爆款文案</title>
+<style>
+  :root{
+    --ink:#12161f; --sub:#5b6472; --line:#e6e9ef; --bg:#f4f6fa;
+    --blue:#0b3d91; --blue2:#1857c9; --red:#c0392b; --gold:#c8952b;
+    --card:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:22px 18px 70px}
+
+  .hero{position:relative;border-radius:18px;overflow:hidden;background:#0b1b33;box-shadow:0 12px 34px rgba(10,25,55,.18)}
+  .hero img{display:block;width:100%;height:330px;object-fit:cover;object-position:center 40%}
+  .hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,16,35,.05) 0%,rgba(6,16,35,.35) 55%,rgba(6,16,35,.92) 100%)}
+  .hero .htext{position:absolute;left:0;right:0;bottom:0;padding:26px 26px 24px;color:#fff}
+  .kicker{display:inline-flex;align-items:center;gap:7px;font-size:12px;letter-spacing:.12em;
+          background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+          padding:5px 12px;border-radius:100px;backdrop-filter:blur(4px);margin-bottom:12px}
+  .kicker b{color:#ffcf6b}
+  .hero h1{font-size:30px;line-height:1.32;letter-spacing:.01em;font-weight:800}
+  .hero .sub{margin-top:9px;font-size:13px;color:rgba(255,255,255,.82)}
+
+  .factbar{margin:18px 0 26px;background:#fff8ea;border:1px solid #f0dfb8;border-left:4px solid var(--gold);
+           border-radius:12px;padding:14px 17px;font-size:13.5px;color:#6b5420}
+  .factbar b{color:#8a6410}
+
+  .sec-title{display:flex;align-items:center;gap:10px;margin:30px 0 14px;font-size:15px;font-weight:800;color:var(--ink)}
+  .sec-title::before{content:"";width:4px;height:17px;border-radius:3px;background:var(--red)}
+  .sec-title .en{font-size:11px;font-weight:600;color:#a9b0bd;letter-spacing:.1em}
+
+  .titles{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .titles .row{display:flex;gap:12px;padding:13px 17px;border-bottom:1px solid var(--line);font-size:14.5px}
+  .titles .row:last-child{border-bottom:none}
+  .titles .num{flex:0 0 24px;height:24px;border-radius:7px;background:var(--blue);color:#fff;
+               font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .titles .row:nth-child(2) .num{background:var(--blue2)}
+  .titles .row:nth-child(3) .num{background:#5b7fc4}
+
+  .copy{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 26px;
+        box-shadow:0 4px 16px rgba(20,30,50,.04)}
+  .copy p{margin:0 0 17px;font-size:15.5px;color:#2a303c}
+  .copy p:last-child{margin-bottom:0}
+  .copy .lead{color:#1b2230}
+  .copy h3{font-size:16.5px;margin:22px 0 7px;color:var(--blue);font-weight:800;
+           padding-left:12px;border-left:3px solid var(--blue2)}
+  .copy h3:first-of-type{margin-top:6px}
+  .hl{background:linear-gradient(transparent 62%,rgba(255,214,102,.55) 62%);font-weight:700;color:#7a4b00}
+  .quote{color:var(--red);font-weight:700}
+  .em{color:var(--blue2);font-weight:700}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0}
+  .stat{background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center}
+  .stat .n{font-size:21px;font-weight:800;color:var(--blue)}
+  .stat .t{font-size:11.5px;color:var(--sub);margin-top:2px}
+
+  .info{background:linear-gradient(135deg,#0d2c63,#123d86);border-radius:16px;padding:22px 24px;color:#fff;
+        box-shadow:0 8px 22px rgba(13,44,99,.22)}
+  .info h4{font-size:14px;letter-spacing:.08em;margin-bottom:14px;color:#9fc0ff}
+  .info .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px}
+  .info .item .k{font-size:11.5px;color:#9fc0ff;margin-bottom:2px}
+  .info .item .v{font-size:14px;line-height:1.55}
+  .info .full{grid-column:1/-1}
+
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+  .tag{font-size:12.5px;color:var(--blue2);background:#eaf1fd;border:1px solid #d4e2fa;
+       padding:5px 11px;border-radius:100px}
+
+  .source{margin-top:26px;font-size:11.5px;color:#9199a6;line-height:1.7;border-top:1px dashed var(--line);padding-top:14px}
+  .source b{color:#6d7683}
+
+  .copybtn{position:fixed;right:22px;bottom:22px;background:var(--red);color:#fff;border:none;
+    padding:13px 22px;border-radius:100px;font-size:14px;font-weight:700;cursor:pointer;
+    box-shadow:0 8px 24px rgba(192,57,43,.38);transition:transform .15s,background .2s;z-index:50}
+  .copybtn:hover{background:#a93226;transform:translateY(-2px)}
+  .toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%) translateY(10px);
+    background:#12161f;color:#fff;padding:10px 20px;border-radius:10px;font-size:13px;
+    opacity:0;pointer-events:none;transition:.25s;z-index:60}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media(max-width:560px){
+    .hero img{height:250px}
+    .hero h1{font-size:24px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .info .grid{grid-template-columns:1fr}
+    .copy{padding:20px 18px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <img src="__IMG__" alt="配图">
+    <div class="shade"></div>
+    <div class="htext">
+      <span class="kicker">__KICKER__</span>
+      <h1>__TITLE__</h1>
+      <div class="sub">__SUBTITLE__</div>
+    </div>
+  </div>
+
+  <div class="factbar">
+    <b>真实情况先说清：</b>__FACTBAR__
+  </div>
+
+  <div class="sec-title">标题备选 <span class="en">3 OPTIONS</span></div>
+  <div class="titles">
+    __TITLES__
+  </div>
+
+  <div class="sec-title">正文文案 <span class="en">COPY</span></div>
+  <div class="copy" id="article">
+    __BODY__
+    <div class="stats">
+      __STATS__
+    </div>
+  </div>
+
+  <div class="sec-title">实用信息 <span class="en">INFO</span></div>
+  <div class="info">
+    <h4>关键信息</h4>
+    <div class="grid">
+      __INFO__
+    </div>
+  </div>
+
+  <div class="tags">
+    __TAGS__
+  </div>
+
+  <div class="source">
+    <b>素材来源：</b>__SOURCE__
+  </div>
+
+</div>
+
+<button class="copybtn" onclick="copyAll()">一键复制文案</button>
+<div class="toast" id="toast">已复制，可直接粘贴发布</div>
+
+<script>
+function copyAll(){
+  var a=document.getElementById('article');
+  var txt=a.innerText;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(showToast,fallback);
+  }else{fallback();}
+  function fallback(){
+    var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);
+    ta.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(ta);showToast();
+  }
+  function showToast(){var t=document.getElementById('toast');t.classList.add('show');
+    setTimeout(function(){t.classList.remove('show')},1800);}
+}
+</script>
+</body>
+</html>
